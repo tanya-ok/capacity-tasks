@@ -156,32 +156,41 @@ class CapacityTasksView extends ItemView {
 		const refresh = header.createEl('button', { text: 'Refresh' });
 		refresh.addEventListener('click', () => void this.render());
 
+		const { capacityProperty, costField, dailyNoteFolder } = this.plugin.settings;
 		const capacity = this.plugin.todayCapacity();
 		if (capacity === null) {
-			root.createEl('p', {
-				text:
-					`No capacity found for today. Add "${this.plugin.settings.capacityProperty}: 1-5" ` +
-					`to the frontmatter of ${this.plugin.settings.dailyNoteFolder}/${localISODate()}.md.`,
-			});
+			this.emptyState(
+				'No capacity set for today yet.',
+				`Add "${capacityProperty}: 1-5" to the frontmatter of ${dailyNoteFolder}/${localISODate()}.md, then press Refresh.`,
+			);
 			return;
 		}
 
 		const budget = this.plugin.budgetFor(capacity);
 		const guide = Math.round(budget * this.plugin.settings.warnRatio * 10) / 10;
 		header.createEl('div', {
+			cls: 'capacity-tasks-summary',
 			text: `Capacity ${capacity} of 5. Budget: ${budget} points. Comfort line: ${guide}.`,
 		});
 
 		const tasks = await this.plugin.collectTasks();
 		if (tasks.length === 0) {
-			root.createEl('p', {
-				text: `No open tasks with a [${this.plugin.settings.costField}::N] field found.`,
-			});
+			this.emptyState(
+				'No open tasks with a cost yet.',
+				`Add [${costField}::N] to a task line, for example "- [ ] reply to email [${costField}::2]".`,
+			);
 			return;
 		}
 
 		const within = tasks.filter((t) => t.cost <= budget);
 		const over = tasks.filter((t) => t.cost > budget);
+		if (within.length === 0) {
+			this.emptyState(
+				"Nothing fits today's budget.",
+				`${over.length} task(s) cost more than ${budget} points. They are for another day, not a debt.`,
+			);
+			return;
+		}
 
 		const list = root.createEl('ul', { cls: 'capacity-tasks-list' });
 		let running = 0;
@@ -209,6 +218,12 @@ class CapacityTasksView extends ItemView {
 				text: `${over.length} task(s) above today's budget are hidden. They are for another day, not a debt.`,
 			});
 		}
+	}
+
+	private emptyState(title: string, hint: string): void {
+		const box = this.contentEl.createDiv({ cls: 'capacity-tasks-empty' });
+		box.createEl('p', { cls: 'capacity-tasks-empty-title', text: title });
+		box.createEl('p', { cls: 'capacity-tasks-empty-hint', text: hint });
 	}
 }
 
