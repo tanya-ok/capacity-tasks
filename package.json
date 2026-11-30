@@ -13,9 +13,9 @@
 	"author": "tanya-ok",
 	"license": "MIT",
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.4",
-		"@types/node": "^26.6.6",
-		"builtin-modules": "^5.4.0",
+		"@biomejs/biome": "^2.6.9",
+		"@types/node": "^26.6.11",
+		"builtin-modules": "^5.5.0",
 		"esbuild": "^0.28.2",
 		"obsidian": "^1.14.4",
 		"tslib": "^2.9.1",
