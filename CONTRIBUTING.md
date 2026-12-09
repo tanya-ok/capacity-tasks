@@ -19,7 +19,7 @@ Open an issue before building anything non-trivial.
 
 ## Workflow
 
-```sh
+```fish
 pnpm install
 pnpm run check    # biome lint + format check
 pnpm run build    # tsc typecheck + esbuild bundle
@@ -28,7 +28,8 @@ pnpm run build    # tsc typecheck + esbuild bundle
 - Branch from `main`, one focused change per PR.
 - CI (check + build) must pass; `main` is protected and review is
   required.
-- Commit style: `type: Subject` (feat, fix, docs, chore, refactor, test).
+- Commit style: `type(scope): Subject`, type one of feat, fix, docs, ci, chore,
+  refactor, test, security, perf. Subject capitalized, no trailing period.
 
 ## Review pace
 
