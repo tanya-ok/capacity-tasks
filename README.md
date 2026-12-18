@@ -48,14 +48,26 @@ This plugin is maintained by one person in their spare time.
 - No feature commitments. The scope above is intentional.
 - Pull requests that respect the scope freeze are welcome.
 
+## Install with BRAT (beta)
+
+1. Install and enable the community plugin
+   [BRAT](https://github.com/TfTHacker/obsidian42-brat).
+2. Run the command "BRAT: Add a beta plugin for testing".
+3. Enter `tanya-ok/capacity-tasks` and confirm.
+4. Enable Capacity Tasks under Settings, Community plugins.
+
+BRAT installs from the latest GitHub release, which must carry
+`manifest.json`, `main.js` and `styles.css` as assets. There is no release yet,
+so until the first one use the manual install below.
+
 ## Install (manual, pre-release)
 
 ```sh
-git clone <this repo> 
+git clone https://github.com/tanya-ok/capacity-tasks.git
 cd capacity-tasks
 pnpm install
 pnpm run build
-# copy manifest.json + main.js into <vault>/.obsidian/plugins/capacity-tasks/
+# copy manifest.json, main.js and styles.css into <vault>/.obsidian/plugins/capacity-tasks/
 ```
 
 ## License

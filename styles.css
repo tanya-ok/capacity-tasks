@@ -1,0 +1,75 @@
+/* Theme variables only, so light, dark and community themes all apply. */
+.capacity-tasks-view {
+	padding: var(--size-4-2);
+}
+
+.capacity-tasks-header {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-3);
+}
+
+.capacity-tasks-header button {
+	align-self: flex-start;
+}
+
+.capacity-tasks-summary {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.capacity-tasks-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.capacity-tasks-item {
+	display: flex;
+	gap: var(--size-4-2);
+	align-items: baseline;
+	padding: var(--size-4-1) 0;
+}
+
+.capacity-tasks-cost {
+	flex: 0 0 2.5em;
+	text-align: right;
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.capacity-tasks-text {
+	cursor: pointer;
+}
+
+.capacity-tasks-text:hover {
+	color: var(--text-accent);
+	text-decoration: underline;
+}
+
+.capacity-tasks-guide {
+	margin: var(--size-4-2) 0;
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+	text-align: center;
+	border-top: 1px dashed var(--background-modifier-border);
+	padding-top: var(--size-4-1);
+}
+
+/* Neutral colours on purpose: hidden or missing tasks are not an error. */
+.capacity-tasks-over,
+.capacity-tasks-empty-hint {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.capacity-tasks-empty {
+	padding: var(--size-4-4) var(--size-4-2);
+	text-align: center;
+}
+
+.capacity-tasks-empty-title {
+	margin-bottom: var(--size-4-1);
+	font-weight: var(--font-semibold);
+}
