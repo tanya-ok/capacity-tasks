@@ -57,7 +57,8 @@ This plugin is maintained by one person in their spare time.
 4. Enable Capacity Tasks under Settings, Community plugins.
 
 BRAT installs from the latest GitHub release, which must carry
-`manifest.json`, `main.js` and `styles.css` as assets.
+`manifest.json`, `main.js` and `styles.css` as assets. There is no release yet,
+so until the first one use the manual install below.
 
 ## Install (manual, pre-release)
 
